@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a2a33">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Таймеры">
+  <meta name="description" content="Таймеры для готовки">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Таймеры</title>
+</head>
+<body>
+
+<div class="bg-image"></div>
+<div class="bg-overlay"></div>
+
+<div class="app">
+
+  <main id="mainContent">
+
+    <section class="page active" id="timersPage">
+      <div class="page-heading">
+        <h1>Таймеры</h1>
+        <button class="primary-button" id="addTimerBtn" type="button">＋</button>
+      </div>
+
+      <div id="timersList" class="list-container"></div>
+      <div id="timersEmpty" class="empty-state">Пока нет таймеров. Нажми «＋».</div>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- ОКНО НОВОГО ТАЙМЕРА -->
+<dialog id="timerDialog" class="modal glass">
+  <form id="timerForm">
+    <div class="modal-heading">
+      <h2 id="timerModalTitle">Новый таймер</h2>
+      <button type="button" class="close-button" data-close>×</button>
+    </div>
+
+    <label>Название<input id="inputTimerName" required maxlength="60"></label>
+
+    <div class="time-inputs">
+      <label>Минуты<input id="inputTimerMinutes" type="number" min="0" max="600" step="1" value="5"></label>
+      <label>Секунды<input id="inputTimerSeconds" type="number" min="0" max="59" step="1" value="0"></label>
+    </div>
+
+    <div class="preset-row">
+      <button class="preset-button" type="button" data-preset="1">1 мин</button>
+      <button class="preset-button" type="button" data-preset="3">3 мин</button>
+      <button class="preset-button" type="button" data-preset="5">5 мин</button>
+      <button class="preset-button" type="button" data-preset="10">10 мин</button>
+      <button class="preset-button" type="button" data-preset="15">15 мин</button>
+      <button class="preset-button" type="button" data-preset="30">30 мин</button>
+    </div>
+
+    <button class="primary-button" type="submit">Сохранить</button>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
